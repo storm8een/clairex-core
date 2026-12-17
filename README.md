@@ -82,15 +82,6 @@ Full documentation: [ichikajs.vercel.app](https://ichikajs.vercel.app/)
 
 ## Configuration
 
-`bunfig.toml` required if you use `.cx` files:
-
-```toml
-# root
-preload = ["@Ichika/core/plugin"]
-```
-
-Without this, Bun parses `.cx` files with no loader and their exports come back empty. You get `Export named 'userKey' not found`, which doesn't hint at the cause. Plain `.ts` files need no configuration.
-
 `tsconfig.json` Ichika expects strict, explicit typing:
 
 ```json
@@ -106,8 +97,6 @@ Without this, Bun parses `.cx` files with no loader and their exports come back 
 ```
 
 `noImplicitOverride` matters. Ichika relies on `override` being explicit when you extend its classes.
-
-Imports of `.cx` files must include the extension: `./keys/user.key.cx`.
 
 ## Attribution
 
