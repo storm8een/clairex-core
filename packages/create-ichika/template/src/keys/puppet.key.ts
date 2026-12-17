@@ -1,5 +1,5 @@
 import { IchikaKey, IchikaContext, IchikaException } from "ichika";
-import { puppetValidator } from "../validators/puppet.validator.cx";
+import { puppetValidator } from "../validators/puppet.validator.ts";
 import type { Puppet } from "../types/puppet";
 
 const puppets: Puppet[] = [
