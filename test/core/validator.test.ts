@@ -1,11 +1,11 @@
 // tests/core/validator.test.ts
 import { test, expect, describe } from "bun:test";
-import { ClaireValidator } from "../../src/core/validator";
-import { ClaireContext } from "../../src/core/context";
+import { IchikaValidator } from "../../src/core/validator";
+import { IchikaContext } from "../../src/core/context";
 import type { ValidationSchema } from "../../src/core/types";
 
 // A test validator
-class TestValidator extends ClaireValidator {
+class TestValidator extends IchikaValidator {
     override rules(): ValidationSchema {
         return {
             name: { type: 'string', required: true, min: 3 },
@@ -23,12 +23,12 @@ const fakeRequest = (body: Record<string, unknown>): Request => {
     });
 };
 
-describe("ClaireValidator", () => {
+describe("IchikaValidator", () => {
     const validator = new TestValidator();
 
     test("passes with valid data", async () => {
-        const req = fakeRequest({ name: "Claire", age: 23 });
-        const context = new ClaireContext(req, {});
+        const req = fakeRequest({ name: "Ichika", age: 23 });
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         // No Response returned = passed
         expect(result).toBeUndefined();
@@ -36,7 +36,7 @@ describe("ClaireValidator", () => {
 
     test("rejects missing required field", async () => {
         const req = fakeRequest({ age: 23 });
-        const context = new ClaireContext(req, {});
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         expect(result).toBeInstanceOf(Response);
         expect(result?.status).toBe(400);
@@ -44,7 +44,7 @@ describe("ClaireValidator", () => {
 
     test("rejects wrong type", async () => {
         const req = fakeRequest({ name: 123, age: 23 });
-        const context = new ClaireContext(req, {});
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         expect(result).toBeInstanceOf(Response);
         expect(result?.status).toBe(400);
@@ -52,34 +52,34 @@ describe("ClaireValidator", () => {
 
     test("rejects below min (string length)", async () => {
         const req = fakeRequest({ name: "AB", age: 23 });
-        const context = new ClaireContext(req, {});
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         expect(result).toBeInstanceOf(Response);
         expect(result?.status).toBe(400);
     });
 
     test("rejects below min (number value)", async () => {
-        const req = fakeRequest({ name: "Claire", age: 10 });
-        const context = new ClaireContext(req, {});
+        const req = fakeRequest({ name: "Ichika", age: 10 });
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         expect(result).toBeInstanceOf(Response);
         expect(result?.status).toBe(400);
     });
 
     test("rejects above max (number value)", async () => {
-        const req = fakeRequest({ name: "Claire", age: 150 });
-        const context = new ClaireContext(req, {});
+        const req = fakeRequest({ name: "Ichika", age: 150 });
+        const context = new IchikaContext(req, {});
         const result = await validator.before(context);
         expect(result).toBeInstanceOf(Response);
         expect(result?.status).toBe(400);
     });
 
     test("stores validated body on context", async () => {
-        const req = fakeRequest({ name: "Claire", age: 23 });
-        const context = new ClaireContext(req, {});
+        const req = fakeRequest({ name: "Ichika", age: 23 });
+        const context = new IchikaContext(req, {});
         await validator.before(context);
         const body = context.valid<{ name: string; age: number }>();
-        expect(body.name).toBe("Claire");
+        expect(body.name).toBe("Ichika");
         expect(body.age).toBe(23);
     });
 });

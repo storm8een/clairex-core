@@ -1,4 +1,0 @@
-{
-    "scopeName": "source.cx",
-    "patterns": [{ "include": "source.ts" }]
-}

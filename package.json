@@ -1,7 +1,7 @@
 {
   "name": "ichika",
   "description": "A class-based, explicitly-typed web framework for Bun. OOP-first, built-in validation, zero third-party runtime dependencies",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "module": "dist/index.js",
@@ -9,11 +9,11 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusuf-codes10/Ichika-core.git"
+    "url": "git+https://github.com/storm8een/clairex-core.git"
   },
   "homepage": "https://Ichika-docs.vercel.app",
   "bugs": {
-    "url": "https://github.com/yusuf-codes10/Ichika-core/issues"
+    "url": "https://github.com/storm8een/clairex-core/issues"
   },
   "keywords": [
     "ichika",
@@ -33,11 +33,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    },
-    "./plugin": "./dist/plugin/Ichika-loader.js"
+    }
   },
   "scripts": {
-    "build": "rm -rf dist && bun build ./src/index.ts ./src/plugin/Ichika-loader.ts --outdir ./dist --target bun --external typescript && bunx tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && bun build ./src/index.ts --outdir ./dist --target bun && bunx tsc -p tsconfig.build.json",
     "dev": "bun run src/index.ts",
     "test": "bun test",
     "app": "bun run example/app.ts",
@@ -45,13 +44,6 @@
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "@Ichika/typescript-plugin": "workspace:*",
-    "@Ichika/rules": "workspace:*"
-  },
-  "peerDependencies": {
     "typescript": "^5"
-  },
-  "workspaces": [
-    "packages/*"
-  ]
+  }
 }
