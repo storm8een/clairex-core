@@ -1,7 +1,7 @@
-import type { ClaireContext } from "../core/context";
-import { ClaireException } from "../core/exception";
-import { ClaireMiddleware } from "../core/middleware";
-import { ClaireUtil } from "../utils/util";
+import type { IchikaContext } from "../core/context";
+import { IchikaException } from "../core/exception";
+import { IchikaMiddleware } from "../core/middleware";
+import { IchikaUtil } from "../utils/util";
 
 /**
  * Built-in JWT authentication middleware.
@@ -10,34 +10,34 @@ import { ClaireUtil } from "../utils/util";
  *
  * @example
  * // Attach to protected routes:
- * super('/users', [new ClaireJWT(process.env.JWT_SECRET)]);
+ * super('/users', [new IchikaJWT(process.env.JWT_SECRET)]);
  *
  * // Access payload in handler:
  * const user = c.auth<{ userId: number, role: string }>();
  */
-export class ClaireJWT extends ClaireMiddleware {
+export class IchikaJWT extends IchikaMiddleware {
   private _secret: string;
 
   /**
-   * Creates a ClaireJWT middleware instance.
+   * Creates a IchikaJWT middleware instance.
    *
    * @param secret - The secret key used to verify token signatures.
    *
    * @example
-   * new ClaireJWT('my-secret-key');
-   * new ClaireJWT(process.env.JWT_SECRET);
+   * new IchikaJWT('my-secret-key');
+   * new IchikaJWT(process.env.JWT_SECRET);
    */
   constructor(secret: string) {
     super();
     this._secret = secret;
   }
 
-  override async before(c: ClaireContext): Promise<void | Response> {
+  override async before(c: IchikaContext): Promise<void | Response> {
     const authHeader = c.request.headers.get("authorization");
 
     // 1. Check if the header exists
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return new ClaireException(401, "Missing or invalid token!").toResponse();
+      return new IchikaException(401, "Missing or invalid token!").toResponse();
     }
 
     // 2. Extract token
@@ -45,10 +45,10 @@ export class ClaireJWT extends ClaireMiddleware {
 
     // 3. Verify token
     try {
-      const payload = await ClaireUtil.verifyToken(token, this._secret);
+      const payload = await IchikaUtil.verifyToken(token, this._secret);
       c.setAuth = payload;
     } catch {
-      return new ClaireException(401, "Invalid or Expired token").toResponse();
+      return new IchikaException(401, "Invalid or Expired token").toResponse();
     }
   }
 }
