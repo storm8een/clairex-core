@@ -30,7 +30,7 @@ export const matchRoute = (
   return params;
 };
 
-export const clairexBanner = (port: number): void => {
+export const IchikaBanner = (port: number): void => {
   const wine: string = "\x1b[38;2;114;47;55m";
   const dim: string = "\x1b[2m";
   const reset: string = "\x1b[0m";
@@ -47,7 +47,7 @@ ${wine}   ╔══════════════════════�
    ║                                                                   ║
    ╚═══════════════════════════════════════════════════════════════════╝${reset}
 
-${dim}   ⚡ ClaireX Framework${reset}
+${dim}   ⚡ Ichika Framework${reset}
 ${dim}   ⚡ Running on port ${port}${reset}
 ${dim}   ⚡ Class-based • Bun-native • Explicitly typed${reset}
 `;
@@ -56,7 +56,7 @@ ${dim}   ⚡ Class-based • Bun-native • Explicitly typed${reset}
 };
 
 
-export const logClaireException = (name: string, statusCode: number, content: string, hint?: string): void => {
+export const logIchikaException = (name: string, statusCode: number, content: string, hint?: string): void => {
   const red: string = "\x1b[38;2;220;50;50m";
   const yellow: string = "\x1b[38;2;220;180;50m";
   const dim: string = "\x1b[2m";

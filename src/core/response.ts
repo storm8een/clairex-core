@@ -7,7 +7,7 @@
  * return c.response.text('OK');
  * return c.response.redirect('/login');
  */
-export class ClaireResponse {
+export class IchikaResponse {
   private _status: number;
 
   constructor(status: number = 200) {

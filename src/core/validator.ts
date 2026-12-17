@@ -1,15 +1,15 @@
-import type { ClaireContext } from "./context";
-import { ClaireException } from "./exception";
-import { ClaireMiddleware } from "./middleware";
+import type { IchikaContext } from "./context";
+import { IchikaException } from "./exception";
+import { IchikaMiddleware } from "./middleware";
 import type { ValidationRule, ValidationSchema } from "./types";
 
 /**
  * Abstract base class for request body validation.
- * Extends ClaireMiddleware — validation runs as a middleware in the before() lifecycle.
+ * Extends IchikaMiddleware — validation runs as a middleware in the before() lifecycle.
  * Extend this class and define rules() to validate incoming request bodies.
  *
  * @example
- * export class UserValidator extends ClaireValidator {
+ * export class UserValidator extends IchikaValidator {
  *     override rules(): ValidationSchema {
  *         return {
  *             name: { type: 'string', required: true, min: 3 },
@@ -24,7 +24,7 @@ import type { ValidationRule, ValidationSchema } from "./types";
  * // Access validated data in handler:
  * const body = c.valid<User>();
  */
-export abstract class ClaireValidator extends ClaireMiddleware {
+export abstract class IchikaValidator extends IchikaMiddleware {
   /**
    * Define the validation schema for the request body.
    * Each key represents a field, and its value defines the validation rules.
@@ -54,7 +54,7 @@ export abstract class ClaireValidator extends ClaireMiddleware {
    * @param c - The request context.
    * @returns void to continue, or a 400 Response to short-circuit on the first failure.
    */
-  override async before(c: ClaireContext): Promise<void | Response> {
+  override async before(c: IchikaContext): Promise<void | Response> {
     const method: string = c.request.method.toUpperCase();
 
     if (
@@ -79,7 +79,7 @@ export abstract class ClaireValidator extends ClaireMiddleware {
       const full: ValidationSchema = this.rules();
       for (const key in full) {
         if (full[key]?.immutable && body[key] !== undefined) {
-          return new ClaireException(
+          return new IchikaException(
             400,
             `Validation failed!: "${key}" cannot be updated`,
           ).toResponse();
@@ -98,7 +98,7 @@ export abstract class ClaireValidator extends ClaireMiddleware {
       // 1. Required Check
       if (rule?.required && (value === undefined || value === null)) {
         // throw filed is missing
-        return new ClaireException(
+        return new IchikaException(
           400,
           `Validation failed!: ${key} is required!`,
         ).toResponse();
@@ -107,7 +107,7 @@ export abstract class ClaireValidator extends ClaireMiddleware {
       // 2. Type check
       if (value !== undefined && typeof value !== rule?.type) {
         // throw wrong type
-        return new ClaireException(
+        return new IchikaException(
           400,
           `Validation failed! "${key}" must be of type "${rule?.type}"`,
         ).toResponse();
@@ -116,14 +116,14 @@ export abstract class ClaireValidator extends ClaireMiddleware {
       // 3. min check
       if (rule && rule.min !== undefined && value !== undefined) {
         if (typeof value === "string" && value.length < rule.min) {
-          return new ClaireException(
+          return new IchikaException(
             400,
             `Validation failed!: "${key}" must be at least ${rule.min} characters`,
           ).toResponse();
         }
 
         if (typeof value === "number" && value < rule.min) {
-          return new ClaireException(
+          return new IchikaException(
             400,
             `Validation failed!: "${key}" must be at least ${rule.min}`,
           ).toResponse();
@@ -133,14 +133,14 @@ export abstract class ClaireValidator extends ClaireMiddleware {
       // 4. max check
       if (rule && rule.max !== undefined && value !== undefined) {
         if (typeof value === "string" && value.length > rule.max) {
-          return new ClaireException(
+          return new IchikaException(
             400,
             `Validation failed!: "${key}" must be at most ${rule.max} characters`,
           ).toResponse();
         }
 
         if (typeof value === "number" && value > rule.max) {
-          return new ClaireException(
+          return new IchikaException(
             400,
             `Validation failed!: "${key}" must be at most ${rule.max}`,
           ).toResponse();
@@ -152,7 +152,7 @@ export abstract class ClaireValidator extends ClaireMiddleware {
     }
     // empty the patch guard
     if (isPartial && Object.keys(validated).length === 0) {
-      return new ClaireException(
+      return new IchikaException(
         400,
         "Validation failed!: at least one field is required",
       ).toResponse();

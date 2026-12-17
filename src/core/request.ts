@@ -3,13 +3,13 @@
  * Accessed via `c.request` inside a handler — never constructed directly.
  *
  * @example
- * private getUser(c: ClaireContext): Response {
+ * private getUser(c: IchikaContext): Response {
  *     const { id } = c.request.params;
  *     const token = c.request.headers.get('authorization');
  *     return c.response.json({ id, token });
  * }
  */
-export class ClaireRequest {
+export class IchikaRequest {
   private raw: Request;
   private _params: Record<string, string>;
   private _method: string;
@@ -24,7 +24,7 @@ export class ClaireRequest {
 
   /**
    * Parses and returns the request body as JSON.
-   * Returns `unknown` — use ClaireValidator to get typed data via `c.valid<T>()`.
+   * Returns `unknown` — use IchikaValidator to get typed data via `c.valid<T>()`.
    *
    * @returns The parsed JSON body.
    *
