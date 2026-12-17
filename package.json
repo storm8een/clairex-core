@@ -9,11 +9,11 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/storm8een/clairex-core.git"
+    "url": "git+https://github.com/storm8een/ichika.git"
   },
-  "homepage": "https://Ichika-docs.vercel.app",
+  "homepage": "https://ichikajs.vercel.app",
   "bugs": {
-    "url": "https://github.com/storm8een/clairex-core/issues"
+    "url": "https://github.com/storm8een/ichika/issues"
   },
   "keywords": [
     "ichika",
