@@ -62,58 +62,6 @@ export class userKey extends IchikaKey {
 new Ichika(3000).unlock(new userKey()).listen();
 ```
 
-<details>
-<summary>Hono, Elysia and NestJS versions</summary>
-
-**Hono** (with `@hono/zod-validator` and `zod`)
-
-```ts
-const app = new Hono();
-
-app.post(
-  "/users",
-  zValidator("json", z.object({
-    name: z.string().min(3).max(50),
-    age: z.number().min(18),
-  })),
-  (c) => c.json(c.req.valid("json"), 201),
-);
-```
-
-**Elysia** (built-in validation with TypeBox)
-
-```ts
-new Elysia()
-  .post("/users", ({ body }) => body, {
-    body: t.Object({
-      name: t.String({ minLength: 3, maxLength: 50 }),
-      age: t.Number({ minimum: 18 }),
-    }),
-  })
-  .listen(3000);
-```
-
-**NestJS** (with `class-validator`, `class-transformer` and a `ValidationPipe`)
-
-```ts
-class CreateUserDto {
-  @IsString() @Length(3, 50) name: string;
-  @IsInt() @Min(18) age: number;
-}
-
-@Controller("users")
-export class UsersController {
-  @Post()
-  create(@Body() dto: CreateUserDto) {
-    return dto;
-  }
-}
-```
-
-</details>
-
-**When to pick something else.** Hono if you need to run on several runtimes or at the edge. Elysia if you want end-to-end type inference and a client generated from your routes. Ichika is for people who want NestJS-style structure on Bun without decorators or a DI container.
-
 ## Features
 
 - **OOP First** Everything is a class you instantiate, extend, and override. No decorators, no config objects, no magic strings. `override` is enforced, so you always know when you're replacing framework behaviour.
@@ -121,8 +69,6 @@ export class UsersController {
 - **Built-in Validation** One `IchikaValidator` per resource, not one per action. No Zod, no Yup, no Joi. Enforcement adapts to the method: `POST` and `PUT` require every field, `PATCH` treats them as optional while still checking types and bounds, and `immutable` fields are rejected on update.
 
 - **IchikaKey (5 in 1)** Controller, router group, module, middleware scope, and plugin in a single class. A key owns its prefix, routes, handlers, and scoped middleware; `unlock()` mounts all of it at once. Routes are never defined on the app.
-
-- **`.cx` files** An optional file extension: TypeScript with two extra rules enforced when the file loads. It must export a class, and methods declared with `private`, `public`, `protected`, or `override` must declare an explicit return type. Break either and the process stops before the server starts, a violation is an error, not a warning.
 
 ## Quick Start
 
@@ -132,18 +78,9 @@ export class UsersController {
 
 ## Documentation
 
-Full documentation: [Ichika-docs.vercel.app](https://Ichika-docs.vercel.app/)
+Full documentation: [ichikajs.vercel.app](https://ichikajs.vercel.app/)
 
 ## Configuration
-
-`bunfig.toml` required if you use `.cx` files:
-
-```toml
-# root
-preload = ["@Ichika/core/plugin"]
-```
-
-Without this, Bun parses `.cx` files with no loader and their exports come back empty. You get `Export named 'userKey' not found`, which doesn't hint at the cause. Plain `.ts` files need no configuration.
 
 `tsconfig.json` Ichika expects strict, explicit typing:
 
@@ -160,27 +97,6 @@ Without this, Bun parses `.cx` files with no loader and their exports come back 
 ```
 
 `noImplicitOverride` matters. Ichika relies on `override` being explicit when you extend its classes.
-
-Imports of `.cx` files must include the extension: `./keys/user.key.cx`.
-
-## Editor Support (Optional)
-
-Ichika ships a **VS Code extension** that teaches the editor about `.cx`
-files, it resolves `.cx` imports and gives them full TypeScript language
-support (autocomplete, go-to-definition, inline errors).
-
-This is optional. `.cx` files run correctly without it; only the editing
-experience changes.
-
-The extension is bundled in this repo as a `.vsix`. From a clone of
-`Ichika-core`:
-
-```bash
-code --install-extension packages/vscode-extension/Ichika-vscode-0.1.0.vsix
-```
-If the code command isn't on your PATH, install it through the VS Code UI instead: Extensions → ⋯ → Install from VSIX… and select the file above.
-
-Then reload VS Code.
 
 ## Attribution
 

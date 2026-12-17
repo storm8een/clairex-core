@@ -1,17 +1,17 @@
 {
-    "name": "create-clairex",
-    "version": "1.3.0",
-    "description": "Scaffold a new ClaireX project — class-based, explicitly-typed web framework for Bun",
+    "name": "create-ichika",
+    "version": "0.1.0",
+    "description": "Scaffold a new Ichika project — class-based, explicitly-typed web framework for Bun",
     "type": "module",
     "bin": {
-        "create-clairex": "./index.ts"
+        "create-ichika": "./index.ts"
     },
     "files": [
         "index.ts",
         "template"
     ],
     "keywords": [
-        "clairex",
+        "ichika",
         "bun",
         "scaffold",
         "create",

@@ -1,7 +1,7 @@
 import { test, expect, describe } from "bun:test";
 import { IchikaUtil } from "../../src/utils/util";
 
-const TEST_SECRET = "clairex-test-secret-key";
+const TEST_SECRET = "Ichika-test-secret-key";
 
 describe("IchikaUtil.signToken", () => {
   test("returns a string with 3 parts separated by dots", async () => {
