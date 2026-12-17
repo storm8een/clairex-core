@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://ichikajs.vercel.app/">
-    <img src="https://ichikajs.vercel.app/images/logo.png" width="500" alt="Ichika"/>
+    <img src="https://ichikajs.vercel.app/images/ichika.png" width="500" alt="Ichika"/>
   </a>
 </div>
 
