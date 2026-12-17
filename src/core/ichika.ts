@@ -1,6 +1,6 @@
 import { IchikaRouter } from "./router";
 import { IchikaContext } from "./context";
-import { IchikaxBanner, matchRoute } from "./utils";
+import { IchikaBanner, matchRoute } from "./utils";
 import { IchikaMiddleware } from "./middleware";
 import { IchikaException } from "./exception";
 import { IchikaLogger } from "../middleware/logger";
@@ -173,6 +173,6 @@ export class Ichika {
       },
     });
 
-    IchikaxBanner(this.port);
+    IchikaBanner(this.port);
   }
 }

@@ -1,20 +1,20 @@
 // Core
-export { ClaireX } from './core/clairex';
-export { ClaireContext } from './core/context';
-export { ClaireKey } from './core/key';
-export { ClaireMiddleware } from './core/middleware';
-export { ClaireValidator } from './core/validator';
-export { ClaireException } from './core/exception';
-export { ClaireRequest } from './core/request';
-export { ClaireResponse } from './core/response';
+export { Ichika } from './core/ichika';
+export { IchikaContext } from './core/context';
+export { IchikaKey } from './core/key';
+export { IchikaMiddleware } from './core/middleware';
+export { IchikaValidator } from './core/validator';
+export { IchikaException } from './core/exception';
+export { IchikaRequest } from './core/request';
+export { IchikaResponse } from './core/response';
 
 // Utils
-export { ClaireUtil } from './utils/util';
+export { IchikaUtil } from './utils/util';
 
 // Middleware
-export { ClaireLogger } from './middleware/logger';
-export { ClaireCors } from './middleware/cors';
-export { ClaireJWT } from './middleware/jwt';
+export { IchikaLogger } from './middleware/logger';
+export { IchikaCors } from './middleware/cors';
+export { IchikaJWT } from './middleware/jwt';
 
 // Types
-export type { ClaireHandler, RouterEntry, ValidationSchema, ValidationRule } from './core/types';
+export type { IchikaHandler, RouterEntry, ValidationSchema, ValidationRule } from './core/types';
