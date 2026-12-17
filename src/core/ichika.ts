@@ -1,64 +1,64 @@
-import { ClaireRouter } from "./router";
-import { ClaireContext } from "./context";
-import { clairexBanner, matchRoute } from "./utils";
-import { ClaireMiddleware } from "./middleware";
-import { ClaireException } from "./exception";
-import { ClaireLogger } from "../middleware/logger";
-import { ClaireKey } from "./key";
-import { ClaireValidator } from "./validator";
+import { IchikaRouter } from "./router";
+import { IchikaContext } from "./context";
+import { IchikaBanner, matchRoute } from "./utils";
+import { IchikaMiddleware } from "./middleware";
+import { IchikaException } from "./exception";
+import { IchikaLogger } from "../middleware/logger";
+import { IchikaKey } from "./key";
+import { IchikaValidator } from "./validator";
 
 /**
- * The main application class for ClaireX.
- * Uses composition — owns a ClaireRouter internally for route storage.
+ * The main application class for Ichika.
+ * Uses composition — owns a IchikaRouter internally for route storage.
  *
  * Three methods only: `unlock()` to mount a resource, `use()` to add global
  * middleware, `listen()` to start the server. Routes are never defined here —
- * they live on ClaireKey.
+ * they live on IchikaKey.
  *
  * `unlock()` and `use()` return `this`, so calls can be chained.
  *
  * @example
- * new ClaireX(3000)
+ * new Ichika(3000)
  *     .unlock(new UserKey())
  *     .unlock(new PostKey())
- *     .use(new ClaireCors('*'))
+ *     .use(new IchikaCors('*'))
  *     .listen();
  */
-export class ClaireX {
+export class Ichika {
   private port;
 
-  private middlewareChain: ClaireMiddleware[] = [];
+  private middlewareChain: IchikaMiddleware[] = [];
 
-  private router = new ClaireRouter();
+  private router = new IchikaRouter();
 
   /**
-   * Creates a new ClaireX application.
+   * Creates a new Ichika application.
    *
    * @param port - The port to listen on. Defaults to 3000.
    *
    * @example
-   * const app = new ClaireX(8080);
+   * const app = new Ichika(8080);
    */
   constructor(port?: number) {
     this.port = port ?? 3000;
-    this.middlewareChain.push(new ClaireLogger());
+    this.middlewareChain.push(new IchikaLogger());
   }
 
   /**
    * Registers a global middleware that runs on every route.
    * Order matters — middlewares execute in the order they are registered.
    *
-   * @param middleware - An instance of a class extending ClaireMiddleware.
+   * @param middleware - An instance of a class extending IchikaMiddleware.
    * @returns The application instance, for chaining.
-   * @throws ClaireException 500 if a ClaireValidator is passed — validators are route-level only.
+   * @throws IchikaException 500 if a IchikaValidator is passed — validators are route-level only.
    *
    * @example
    * app.use(new AuthGuard());
    * app.use(new RateLimiter());
    */
-  use(middleware: ClaireMiddleware): this {
-    if (middleware instanceof ClaireValidator) {
-      throw new ClaireException(
+  use(middleware: IchikaMiddleware): this {
+    if (middleware instanceof IchikaValidator) {
+      throw new IchikaException(
         500,
         "Validators must be used on the route level!",
       ).toResponse();
@@ -68,17 +68,17 @@ export class ClaireX {
   }
 
   /**
-   * Unlocks a resource into the application using a ClaireKey.
+   * Unlocks a resource into the application using a IchikaKey.
    * A key grants access to its routes, handlers, and scoped middlewares.
    *
-   * @param key - An instance of a class extending ClaireKey.
+   * @param key - An instance of a class extending IchikaKey.
    * @returns The application instance, for chaining.
    *
    * @example
    * app.unlock(new UserKey());
    * app.unlock(new PostKey());
    */
-  unlock(key: ClaireKey): this {
+  unlock(key: IchikaKey): this {
     const tagged = key.router.map((route) => ({
       ...route,
       middlewares: key.middlewares,
@@ -110,7 +110,7 @@ export class ClaireX {
             if (params === null) continue;
 
                         // Context created AFTER matching — params passed at birth
-            const context = new ClaireContext(req, params);
+            const context = new IchikaContext(req, params);
             // check and loop throught the middleware
             // 1. the before loop
             for (const middleware of this.middlewareChain) {
@@ -161,11 +161,11 @@ export class ClaireX {
             return response;
           }
 
-          return new ClaireException(404, "Route Not Found!").toResponse();
+          return new IchikaException(404, "Route Not Found!").toResponse();
         } catch (e) {
           console.log("something went wrong!", e);
-          if (e instanceof ClaireException) return e.toResponse();
-          return new ClaireException(
+          if (e instanceof IchikaException) return e.toResponse();
+          return new IchikaException(
             500,
             " Internal Server Error",
           ).toResponse();
@@ -173,6 +173,6 @@ export class ClaireX {
       },
     });
 
-    clairexBanner(this.port);
+    IchikaBanner(this.port);
   }
 }

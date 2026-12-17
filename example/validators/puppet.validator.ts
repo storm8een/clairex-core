@@ -1,16 +1,16 @@
 import type { ValidationSchema } from "../../src";
-import { ClaireValidator } from "../../src/core/validator";
+import { IchikaValidator } from "../../src/core/validator";
 
 /**
  * One validator per resource — not one per action.
  *
- * ClaireX adjusts enforcement based on the HTTP method:
+ * Ichika adjusts enforcement based on the HTTP method:
  *   POST / PUT  → every `required` field must be present
  *   PATCH       → all fields optional, but type/min/max still enforced
  *
  * Fields marked `immutable` are rejected on PATCH.
  */
-export class puppetValidator extends ClaireValidator {
+export class puppetValidator extends IchikaValidator {
   override rules(): ValidationSchema {
     return {
       id: { type: "number", required: true, immutable: true },

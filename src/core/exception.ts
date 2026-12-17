@@ -1,18 +1,18 @@
-import { logClaireException } from './utils';
+import { logIchikaException } from './utils';
 
 /**
- * Base exception class for ClaireX.
+ * Base exception class for Ichika.
  * Extend this to create custom typed exceptions.
- * Use `throw new ClaireException(...)` to bubble to the global catch, or `.toResponse()` to return inline.
+ * Use `throw new IchikaException(...)` to bubble to the global catch, or `.toResponse()` to return inline.
  *
  * @example
- * // Throw (bubbles to ClaireX catch block):
- * throw new ClaireException(404, 'User not found');
+ * // Throw (bubbles to Ichika catch block):
+ * throw new IchikaException(404, 'User not found');
  *
  * // Return inline (handler stays in control):
- * return new ClaireException(400, 'Invalid input').toResponse();
+ * return new IchikaException(400, 'Invalid input').toResponse();
  */
-export class ClaireException extends Error {
+export class IchikaException extends Error {
     private _statusCode: number;
     private _content: string;
     private _metadata?: Record<string, string>;
@@ -25,14 +25,14 @@ export class ClaireException extends Error {
      * @param metadata - Optional extra detail (validation errors, debug info).
      *
      * @example
-     * throw new ClaireException(404, 'User not found');
-     * throw new ClaireException(400, 'Invalid input', { field: 'email' });
+     * throw new IchikaException(404, 'User not found');
+     * throw new IchikaException(400, 'Invalid input', { field: 'email' });
      */
     constructor (statusCode: number, content: string, metadata?: Record<string, string>) {
         super(content);
         this._statusCode = statusCode;
         this._content = content;
-        this.name = 'ClaireException';
+        this.name = 'IchikaException';
         this._metadata = metadata;
     }
 
@@ -70,10 +70,10 @@ export class ClaireException extends Error {
      * @returns A native Response with JSON body `{ exception: content }` and the appropriate status code.
      *
      * @example
-     * return new ClaireException(404, 'Not found').toResponse();
+     * return new IchikaException(404, 'Not found').toResponse();
      */
     toResponse(): Response {
-        logClaireException('ClaireException', this.statusCode, this.content);
+        logIchikaException('IchikaException', this.statusCode, this.content);
         return new Response(JSON.stringify({ exception: this._content }), {
             status: this._statusCode,
             headers: { "Content-Type": "application/json" },

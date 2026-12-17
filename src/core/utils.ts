@@ -30,24 +30,24 @@ export const matchRoute = (
   return params;
 };
 
-export const clairexBanner = (port: number): void => {
+export const IchikaBanner = (port: number): void => {
   const wine: string = "\x1b[38;2;114;47;55m";
   const dim: string = "\x1b[2m";
   const reset: string = "\x1b[0m";
 
   const banner: string = `
-${wine}   ╔═══════════════════════════════════════════════════════════════════╗
-   ║                                                                   ║
-   ║    ██████╗ ██╗      █████╗ ██╗██████╗ ███████╗██╗  ██╗           ║
-   ║   ██╔════╝ ██║     ██╔══██╗██║██╔══██╗██╔════╝╚██╗██╔╝           ║
-   ║   ██║      ██║     ███████║██║██████╔╝█████╗   ╚███╔╝            ║
-   ║   ██║      ██║     ██╔══██║██║██╔══██╗██╔══╝   ██╔██╗            ║
-   ║   ╚██████╗ ███████╗██║  ██║██║██║  ██║███████╗██╔╝ ██╗           ║
-   ║    ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝           ║
-   ║                                                                   ║
-   ╚═══════════════════════════════════════════════════════════════════╝${reset}
+${wine}   ╔═════════════════════════════════════════════════════════════╗
+   ║                                                             ║
+   ║   ██╗ ██████╗██╗  ██╗██╗██╗  ██╗ █████╗                     ║
+   ║   ██║██╔════╝██║  ██║██║██║ ██╔╝██╔══██╗                    ║
+   ║   ██║██║     ███████║██║█████╔╝ ███████║                    ║
+   ║   ██║██║     ██╔══██║██║██╔═██╗ ██╔══██║                    ║
+   ║   ██║╚██████╗██║  ██║██║██║  ██╗██║  ██║                    ║
+   ║   ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝                    ║
+   ║                                                             ║
+   ╚═════════════════════════════════════════════════════════════╝${reset}
 
-${dim}   ⚡ ClaireX Framework${reset}
+${dim}   ⚡ Ichika Framework${reset}
 ${dim}   ⚡ Running on port ${port}${reset}
 ${dim}   ⚡ Class-based • Bun-native • Explicitly typed${reset}
 `;
@@ -55,8 +55,12 @@ ${dim}   ⚡ Class-based • Bun-native • Explicitly typed${reset}
   console.log(banner);
 };
 
-
-export const logClaireException = (name: string, statusCode: number, content: string, hint?: string): void => {
+export const logIchikaException = (
+  name: string,
+  statusCode: number,
+  content: string,
+  hint?: string,
+): void => {
   const red: string = "\x1b[38;2;220;50;50m";
   const yellow: string = "\x1b[38;2;220;180;50m";
   const dim: string = "\x1b[2m";
@@ -86,23 +90,21 @@ ${yellow}   ║  ${hintPad}${red}║`;
   console.log(output);
 };
 
-
 export const colorMethod = (method: string): string => {
   const reset: string = "\x1b[0m";
   const bold: string = "\x1b[1m";
 
   const colors: Record<string, string> = {
-    GET: "\x1b[38;2;80;200;120m",     // green
-    POST: "\x1b[38;2;60;140;230m",    // blue
-    PUT: "\x1b[38;2;220;180;50m",     // yellow
-    PATCH: "\x1b[38;2;180;130;220m",  // purple
-    DELETE: "\x1b[38;2;220;70;70m",   // red
+    GET: "\x1b[38;2;80;200;120m", // green
+    POST: "\x1b[38;2;60;140;230m", // blue
+    PUT: "\x1b[38;2;220;180;50m", // yellow
+    PATCH: "\x1b[38;2;180;130;220m", // purple
+    DELETE: "\x1b[38;2;220;70;70m", // red
   };
 
   const color: string = colors[method] ?? "\x1b[37m";
   return `${bold}${color}${method}${reset}`;
 };
-
 
 // ─── JWT Utilities (zero external dependencies) ───────────────────────────────
 
@@ -110,17 +112,16 @@ export const colorMethod = (method: string): string => {
  * Base64url encodes a string or Uint8Array.
  */
 export const base64urlEncode = (data: string | Uint8Array): string => {
-  const str: string = typeof data === 'string'
-    ? btoa(data)
-    : btoa(String.fromCharCode(...data));
-  return str.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const str: string =
+    typeof data === "string" ? btoa(data) : btoa(String.fromCharCode(...data));
+  return str.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 };
 
 /**
  * Base64url decodes a string to raw bytes.
  */
 export const base64urlDecode = (str: string): Uint8Array => {
-  const padded: string = str.replace(/-/g, '+').replace(/_/g, '/');
+  const padded: string = str.replace(/-/g, "+").replace(/_/g, "/");
   const binary: string = atob(padded);
   const bytes: Uint8Array = new Uint8Array(binary.length);
   for (let i: number = 0; i < binary.length; i++) {
@@ -135,10 +136,10 @@ export const base64urlDecode = (str: string): Uint8Array => {
 export const createSigningKey = async (secret: string): Promise<CryptoKey> => {
   const encoder: TextEncoder = new TextEncoder();
   return await crypto.subtle.importKey(
-    'raw',
+    "raw",
     encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
+    { name: "HMAC", hash: "SHA-256" },
     false,
-    ['sign', 'verify']
+    ["sign", "verify"],
   );
 };

@@ -1,7 +1,7 @@
-import { ClaireKey } from "../../src/core/key";
-import { ClaireContext } from "../../src/core/context";
-import { ClaireException } from "../../src/core/exception";
-import { puppetValidator } from "../validators/puppet.validator.cx";
+import { IchikaKey } from "../../src/core/key";
+import { IchikaContext } from "../../src/core/context";
+import { IchikaException } from "../../src/core/exception";
+import { puppetValidator } from "../validators/puppet.validator.ts";
 import type { Puppet } from "../types/puppet";
 
 const puppets: Puppet[] = [
@@ -13,10 +13,10 @@ const puppets: Puppet[] = [
 ];
 
 /**
- * A ClaireKey is one self-contained resource: prefix, routes, handlers,
+ * A IchikaKey is one self-contained resource: prefix, routes, handlers,
  * and scoped middleware. Unlock it on the app to mount every route at once.
  */
-export class puppetKey extends ClaireKey {
+export class puppetKey extends IchikaKey {
   constructor() {
     super("/puppets");
   }
@@ -28,15 +28,15 @@ export class puppetKey extends ClaireKey {
     this.routes("patch", "/:id", this.updatePuppet, [new puppetValidator()]);
   }
 
-  private getPuppets(c: ClaireContext): Response {
+  private getPuppets(c: IchikaContext): Response {
     return c.response.json(puppets);
   }
 
-  private getPuppetById(c: ClaireContext): Response {
+  private getPuppetById(c: IchikaContext): Response {
     const { id } = c.request.params;
     const found: Puppet | undefined = puppets.find((p) => p.id === Number(id));
 
-    if (!found) throw new ClaireException(404, "Puppet not found!");
+    if (!found) throw new IchikaException(404, "Puppet not found!");
 
     return c.response.json(found);
   }
@@ -44,11 +44,11 @@ export class puppetKey extends ClaireKey {
   /**
    * POST — the body is fully validated, so `valid<Puppet>()` guarantees every field.
    */
-  private createPuppet(c: ClaireContext): Response {
+  private createPuppet(c: IchikaContext): Response {
     const body: Puppet = c.valid<Puppet>();
 
     if (puppets.find((p) => p.id === body.id)) {
-      return new ClaireException(400, "Puppet id already exists!").toResponse();
+      return new IchikaException(400, "Puppet id already exists!").toResponse();
     }
 
     puppets.push(body);
@@ -60,13 +60,13 @@ export class puppetKey extends ClaireKey {
    * returns `Partial<Puppet>`. TypeScript then forces a presence check before each
    * assignment, which prevents overwriting stored values with `undefined`.
    */
-  private updatePuppet(c: ClaireContext): Response {
+  private updatePuppet(c: IchikaContext): Response {
     const { id } = c.request.params;
     const patch: Partial<Puppet> = c.patched<Puppet>();
 
     const found: Puppet | undefined = puppets.find((p) => p.id === Number(id));
 
-    if (!found) return new ClaireException(404, "Puppet not found!").toResponse();
+    if (!found) return new IchikaException(404, "Puppet not found!").toResponse();
 
     if (patch.name !== undefined) found.name = patch.name;
     if (patch.color !== undefined) found.color = patch.color;

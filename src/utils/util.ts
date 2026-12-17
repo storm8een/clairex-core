@@ -5,14 +5,14 @@ import {
 } from "../core/utils";
 
 /**
- * Static utility class for ClaireX.
+ * Static utility class for Ichika.
  * Provides helper methods for JWT signing, verification, and more.
  *
  * @example
- * const token = await ClaireUtil.signToken({ userId: 1 }, 'secret');
- * const payload = await ClaireUtil.verifyToken(token, 'secret');
+ * const token = await IchikaUtil.signToken({ userId: 1 }, 'secret');
+ * const payload = await IchikaUtil.verifyToken(token, 'secret');
  */
-export abstract class ClaireUtil {
+export abstract class IchikaUtil {
   /**
    * Verifies a JWT token and returns the decoded payload if valid.
    * Checks signature integrity and expiration.

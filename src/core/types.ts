@@ -1,35 +1,35 @@
 // types
 
-import type { ClaireContext } from "./context";
-import type { ClaireMiddleware } from "./middleware";
+import type { IchikaContext } from "./context";
+import type { IchikaMiddleware } from "./middleware";
 
 /**
  * Signature every route handler must satisfy.
  * Receives the request context and must return a Response (sync or async).
  *
  * @example
- * private getUsers(c: ClaireContext): Response {
+ * private getUsers(c: IchikaContext): Response {
  *     return c.response.json(users);
  * }
  */
-// TODO: might switch the ClaireHandler into a class
-export type ClaireHandler = (c: ClaireContext) => Response | Promise<Response>;
+// TODO: might switch the IchikaHandler into a class
+export type IchikaHandler = (c: IchikaContext) => Response | Promise<Response>;
 
 /**
  * @internal
- * A single registered route. Stored in ClaireRouter's flat routes array.
+ * A single registered route. Stored in IchikaRouter's flat routes array.
  * `middlewares` are key-level, `routeMiddlewares` are route-level — kept separate
  * so the onion model can execute them in the correct order.
  */
 export type RouterEntry = {
     method: string,
     pattern: string,
-    handler: ClaireHandler,
-    middlewares?: ClaireMiddleware[], // key level middleware
-    routeMiddlewares?: ClaireMiddleware[] //route level middleware
+    handler: IchikaHandler,
+    middlewares?: IchikaMiddleware[], // key level middleware
+    routeMiddlewares?: IchikaMiddleware[] //route level middleware
 }
 
-// ClaireValidator Types
+// IchikaValidator Types
 
 /**
  * Validation rules for a single body field.
@@ -57,7 +57,7 @@ export type ValidationRule = {
 };
 
 /**
- * The shape returned by a ClaireValidator's `rules()` method.
+ * The shape returned by a IchikaValidator's `rules()` method.
  * Maps each body field name to its validation rules.
  *
  * @example

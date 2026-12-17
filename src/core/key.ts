@@ -1,15 +1,15 @@
-import { ClaireRouter } from "./router";
-import type { RouterEntry, ClaireHandler } from "./types";
-import { ClaireMiddleware } from "./middleware";
-import { ClaireValidator } from "./validator";
-import { ClaireException } from "./exception";
+import { IchikaRouter } from "./router";
+import type { RouterEntry, IchikaHandler } from "./types";
+import { IchikaMiddleware } from "./middleware";
+import { IchikaValidator } from "./validator";
+import { IchikaException } from "./exception";
 
 /**
  * Abstract base class for defining a self-contained unit of routes, handlers, and middleware.
  * Extend this class to create a key for each resource in your API.
  *
  * @example
- * export class UserKey extends ClaireKey {
+ * export class UserKey extends IchikaKey {
  *     constructor() {
  *         super('/users', [new AuthGuard()]);
  *     }
@@ -20,12 +20,12 @@ import { ClaireException } from "./exception";
  *     }
  * }
  */
-export abstract class ClaireKey {
-  protected _router = new ClaireRouter();
+export abstract class IchikaKey {
+  protected _router = new IchikaRouter();
   protected prefix: string;
 
   // each Key has its own middleware chain
-  private _middlewareChain?: ClaireMiddleware[] = [];
+  private _middlewareChain?: IchikaMiddleware[] = [];
 
   /**
    * Creates a key for one resource. Call via `super()` from your subclass.
@@ -34,17 +34,17 @@ export abstract class ClaireKey {
    *
    * @param prefix - Path prefix applied to every route on this key (e.g. `/users`).
    * @param middlewares - Optional middlewares scoped to all routes on this key.
-   * @throws ClaireException 500 if a ClaireValidator is passed — validators are route-level only.
+   * @throws IchikaException 500 if a IchikaValidator is passed — validators are route-level only.
    *
    * @example
    * constructor() {
    *     super('/users', [new AuthGuard()]);
    * }
    */
-  constructor(prefix: string, middlewares: ClaireMiddleware[] = []) {
+  constructor(prefix: string, middlewares: IchikaMiddleware[] = []) {
     for (const mw of middlewares) {
-          if (mw instanceof ClaireValidator) {
-            throw new ClaireException(500, 'Validators must be used on the route level only!');
+          if (mw instanceof IchikaValidator) {
+            throw new IchikaException(500, 'Validators must be used on the route level only!');
           }
     }
     this._middlewareChain = middlewares;
@@ -80,8 +80,8 @@ export abstract class ClaireKey {
   protected routes(
     method: "get" | "post" | "put" | "patch" | "delete",
     path: string,
-    handler: ClaireHandler,
-    middleware?: ClaireMiddleware[],
+    handler: IchikaHandler,
+    middleware?: IchikaMiddleware[],
   ): void {
     this._router.routes.push({
       method: method.toUpperCase(),
@@ -93,7 +93,7 @@ export abstract class ClaireKey {
 
   /**
    * @internal
-   * Exposes this key's registered routes. Read by `ClaireX.unlock()` when mounting.
+   * Exposes this key's registered routes. Read by `IchikaX.unlock()` when mounting.
    */
   get router(): RouterEntry[] {
     return this._router.routes;
@@ -101,9 +101,9 @@ export abstract class ClaireKey {
 
   /**
    * @internal
-   * Exposes this key's scoped middleware chain. Read by `ClaireX.unlock()` when mounting.
+   * Exposes this key's scoped middleware chain. Read by `IchikaX.unlock()` when mounting.
    */
-  get middlewares(): ClaireMiddleware[] | undefined {
+  get middlewares(): IchikaMiddleware[] | undefined {
     return this._middlewareChain;
   }
 }

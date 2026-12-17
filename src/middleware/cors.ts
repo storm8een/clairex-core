@@ -1,5 +1,5 @@
-import type { ClaireContext } from "../core/context";
-import { ClaireMiddleware } from "../core/middleware";
+import type { IchikaContext } from "../core/context";
+import { IchikaMiddleware } from "../core/middleware";
 
 /**
  * CORS middleware. Answers the browser's preflight `OPTIONS` request and adds
@@ -9,14 +9,14 @@ import { ClaireMiddleware } from "../core/middleware";
  * an `OPTIONS` route yourself; this middleware short-circuits those requests.
  *
  * @example
- * app.use(new ClaireCors(
+ * app.use(new IchikaCors(
  *     'https://myapp.com',
  *     ['Content-Type', 'Authorization'],
  *     ['GET', 'POST', 'PATCH', 'DELETE'],
  *     ['X-Total-Count']
  * ));
  */
-export class ClaireCors extends ClaireMiddleware {
+export class IchikaCors extends IchikaMiddleware {
   private _origin: string;
   private _allowedHeaders: string[];
   private _allowedMethods: string[];
@@ -31,7 +31,7 @@ export class ClaireCors extends ClaireMiddleware {
    * @param exposeHeaders - Response headers the client is permitted to read.
    *
    * @example
-   * new ClaireCors('*', ['Content-Type'], ['GET', 'POST'], []);
+   * new IchikaCors('*', ['Content-Type'], ['GET', 'POST'], []);
    */
   constructor(
     origin: string,
@@ -46,7 +46,7 @@ export class ClaireCors extends ClaireMiddleware {
     this._exposeHeaders = exposeHeaders;
   }
 
-  override before(c: ClaireContext): void | Response {
+  override before(c: IchikaContext): void | Response {
     // returning options | short circuit
     if (c.request.method === "OPTIONS") {
       return new Response(null, {
@@ -61,7 +61,7 @@ export class ClaireCors extends ClaireMiddleware {
     }
   }
 
-  override after(c: ClaireContext, response: Response): Response {
+  override after(c: IchikaContext, response: Response): Response {
     // add cors headers
     response.headers.set("Access-Control-Allow-Origin", this._origin);
     response.headers.set(
