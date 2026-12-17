@@ -1,8 +1,8 @@
 // import { plugin } from "bun";
-// import { logClaireException } from '../core/utils';
+// import { logIchikaException } from '../core/utils';
 
 // plugin({
-//   name: "claire-loader",
+//   name: "Ichika-loader",
 //   setup(build) {
 //     build.onLoad({ filter: /\.cx$/ }, async ({ path }) => {
 //       const contents = await Bun.file(path).text();
@@ -20,7 +20,7 @@
 // export const validate = (content: string, filePath: string): void => {
 //   // Rule 1: Must export a class
 //   if (!/^\s*export\s+(default\s+)?class\s+\w+/m.test(content)) {
-//     throw new Error(`[ClaireX] ${filePath}: .cx files must export a class`);
+//     throw new Error(`[Ichika] ${filePath}: .cx files must export a class`);
 //   }
 
 //   // Rule 2: All methods must have explicit return types
@@ -38,8 +38,8 @@
 //     // console.log("FAILING LINE:", line); // ← add this
 //     const afterParen = line.substring(line.lastIndexOf(")"));
 //     if (!afterParen.includes(":")) {
-//       logClaireException("ClairePlugin", 0, `Missing return type: ${filePath}`);
-//       // throw new Error(`[ClaireX] .cx validation failed`);
+//       logIchikaException("IchikaPlugin", 0, `Missing return type: ${filePath}`);
+//       // throw new Error(`[Ichika] .cx validation failed`);
 //       process.exit(1);
 //     }
 //   }
@@ -51,20 +51,20 @@
 
 import { plugin } from "bun";
 import ts from "typescript";
-import { checkText, formatViolation } from "@clairex/rules";
+import { checkText, formatViolation } from "@Ichika/rules";
 
 plugin({
-  name: "claire-loader",
+  name: "Ichika-loader",
   setup(build) {
     build.onLoad({ filter: /\.cx$/ }, async ({ path }) => {
       const contents = await Bun.file(path).text();
 
-      // Run every rule from @clairex/rules on this file
+      // Run every rule from @Ichika/rules on this file
       const violations = checkText(ts, path, contents);
 
       // Print every problem with file:line:column, not just the first one
       for (const v of violations) {
-        console.error(`[ClaireX] ${formatViolation(path, v)}`);
+        console.error(`[Ichika] ${formatViolation(path, v)}`);
       }
 
       // Errors stop the run; warnings are printed but let the file load
