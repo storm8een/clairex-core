@@ -1,4 +1,4 @@
-import { ClaireX } from "@clairex/core";
-import { puppetKey } from "./keys/puppet.key.cx";
+import { Ichika } from "ichika";
+import { puppetKey } from "./keys/puppet.key.ts";
 
-new ClaireX(3000).unlock(new puppetKey()).listen();
+new Ichika(3000).unlock(new puppetKey()).listen();
