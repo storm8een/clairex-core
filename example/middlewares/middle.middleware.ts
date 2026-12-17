@@ -1,8 +1,8 @@
-import type { ClaireContext } from "../../src/core/context";
-import { ClaireMiddleware } from "../../src/core/middleware";
+import type { IchikaContext } from "../../src/core/context";
+import { IchikaMiddleware } from "../../src/core/middleware";
 
-export class middle extends ClaireMiddleware {
-    override before(c: ClaireContext): void {
+export class middle extends IchikaMiddleware {
+    override before(c: IchikaContext): void {
         console.log('Middle Middleware');
     }
 }
