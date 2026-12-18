@@ -11,7 +11,7 @@ export const rules: readonly Rule[] = [exportClassRule, returnTypeRule, routeNee
 
 export interface CheckOptions {
     /**
-     * Who is asking. "runtime" (the Bun loader) skips rules marked `runtime: false`.
+     * "runtime" now means "non-editor callers, such as a command-line check"
      * Default is "editor", which runs every rule.
      */
     target?: "editor" | "runtime";
@@ -35,7 +35,7 @@ export function check(ts: TSModule, sf: TS.SourceFile, options: CheckOptions = {
         });
 }
 
-/** Parse plain text and run the rules on it (this is what the Bun loader uses). */
+/** Parse plain text and run the rules on it (this is what a command-line check uses). */
 export function checkText(
     ts: TSModule,
     fileName: string,
@@ -46,7 +46,9 @@ export function checkText(
     return check(ts, sf, options);
 }
 
-/** "path/to/file.cx:31:11  Method "getUsers" is missing a return type.  (return-type)" */
+/** "path/to/file.key.ts:31:11  Method "getUsers" is missing a return type.  (return-type)" */
 export function formatViolation(fileName: string, v: Violation): string {
     return `${fileName}:${v.line}:${v.column}  ${v.message}  (${v.rule})`;
 }
+
+export { ICHIKA_FILE, isIchikaFile } from "./helpers";

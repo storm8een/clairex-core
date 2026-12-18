@@ -27,7 +27,7 @@ export interface Violation extends RuleViolation {
 export interface RuleContext {
     /**
      * Available in the editor, where the TypeScript server has a full program.
-     * Missing when a file is parsed on its own (the Bun loader), so rules must
+     * Missing when a file is parsed on its own (not the bun loader anymore), so rules must
      * not assume it exists.
      */
     checker?: TS.TypeChecker;
@@ -37,7 +37,7 @@ export interface Rule {
     id: string;
     description: string;
     /**
-     * Does this rule run in the Bun loader at runtime? Defaults to true.
+     * Does this rule run in the command-line? Defaults to true.
      * Set to false for rules that only make sense in the editor.
      */
     runtime?: boolean;

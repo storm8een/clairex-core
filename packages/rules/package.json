@@ -1,7 +1,7 @@
 {
     "name": "@ichikajs/rules",
     "version": "0.1.0",
-    "description": "Shared Ichika validation rules, used by the editor plugin and the Bun loader",
+    "description": "Shared Ichika validation rules, used by the editor plugin",
     "license": "MIT",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",

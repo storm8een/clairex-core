@@ -17,3 +17,6 @@ export function violationAt(
         length: node.getWidth(sf),
     };
 }
+
+export const ICHIKA_FILE = /\.(key|validator|middleware)\.ts$/;
+export const isIchikaFile = (fileName: string): boolean => ICHIKA_FILE.test(fileName);

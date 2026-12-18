@@ -4,7 +4,7 @@ const ID = "export-class";
 
 export const exportClassRule: Rule = {
     id: ID,
-    description: "A .cx file must export a class.",
+    description: "Ichika files (.key.ts, .validator.ts, .middleware.ts) must export a class.",
     runtime: true,
 
     check(ts, sf) {
@@ -22,7 +22,7 @@ export const exportClassRule: Rule = {
             {
                 rule: ID,
                 severity: "error",
-                message: ".cx files must export a class.",
+                message: "Ichika files (.key.ts, .validator.ts, .middleware.ts) must export a class.",
                 start: first ? first.getStart(sf) : 0,
                 length: first ? first.getWidth(sf) : Math.min(1, sf.text.length),
             },
