@@ -23,7 +23,10 @@ const copyDir = async (from: string, to: string): Promise<void> => {
 
   for (const entry of entries) {
     const source: string = join(from, entry);
-    const target: string = join(to, entry.startsWith("_") ? `.${entry.slice(1)}` : entry);
+    const target: string = join(
+      to,
+      entry.startsWith("_") ? `.${entry.slice(1)}` : entry,
+    );
 
     const info = await stat(source);
 
@@ -39,7 +42,10 @@ const copyDir = async (from: string, to: string): Promise<void> => {
 /**
  * Rewrites the generated package.json so its `name` matches the target folder.
  */
-const setProjectName = async (projectDir: string, name: string): Promise<void> => {
+const setProjectName = async (
+  projectDir: string,
+  name: string,
+): Promise<void> => {
   const manifestPath: string = join(projectDir, "package.json");
   const manifest = await Bun.file(manifestPath).json();
 
@@ -57,7 +63,7 @@ const main = async (): Promise<void> => {
   const target: string | undefined = process.argv[2];
 
   if (!target) {
-    fail("Missing project name.\n\n  Usage: bun create clairex <project-name>");
+    fail("Missing project name.\n\n  Usage: bun create ichika <project-name>");
   }
 
   const projectDir: string = resolve(process.cwd(), target as string);
@@ -70,13 +76,18 @@ const main = async (): Promise<void> => {
     }
   }
 
-  const templateDir: string = join(dirname(fileURLToPath(import.meta.url)), "template");
+  const templateDir: string = join(
+    dirname(fileURLToPath(import.meta.url)),
+    "template",
+  );
 
   if (!existsSync(templateDir)) {
-    fail("Template directory not found. This is a bug in create-clairex.");
+    fail("Template directory not found. This is a bug in create-ichika.");
   }
 
-  console.log(`\n${purple}  Creating ClaireX project in ${projectName}...${reset}`);
+  console.log(
+    `\n${purple}  Creating Ichika project in ${projectName}...${reset}`,
+  );
 
   await copyDir(templateDir, projectDir);
   await setProjectName(projectDir, projectName);
