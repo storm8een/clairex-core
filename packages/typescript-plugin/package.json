@@ -28,6 +28,6 @@
         "typescript": "^5.0.0"
     },
     "dependencies": {
-        "@ichikajs/rules": "^0.1.0"
+        "@ichikajs/rules": "workspace:*"
     }
 }
