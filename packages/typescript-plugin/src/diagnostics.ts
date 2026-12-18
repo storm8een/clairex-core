@@ -18,10 +18,10 @@
 //         file: sourceFile,
 //         start: target.getStart(sourceFile),
 //         length: target.getWidth(sourceFile),
-//         messageText: "ClaireX: this method is missing a return type.",
+//         messageText: "Ichika: this method is missing a return type.",
 //         category: tsModule.DiagnosticCategory.Error, // Warning = yellow squiggle
 //         code: 90001,
-//         source: "clairex",
+//         source: "Ichika",
 //       });
 //     }
 //     tsModule.forEachChild(node, visit);
@@ -33,19 +33,19 @@
 
 
 import type * as ts from "typescript/lib/tsserverlibrary";
-import { check } from "@clairex/rules";
+import { check } from "@Ichika/rules";
 
-export function claireDiagnostics(tsModule: typeof ts, sf: ts.SourceFile): ts.Diagnostic[] {
+export function ichikaDiagnostics(tsModule: typeof ts, sf: ts.SourceFile): ts.Diagnostic[] {
   return check(tsModule, sf).map((v) => ({
     file: sf,
     start: v.start,
     length: v.length,
-    messageText: `ClaireX: ${v.message}`,
+    messageText: `Ichika: ${v.message}`,
     category:
       v.severity === "warning"
         ? tsModule.DiagnosticCategory.Warning
         : tsModule.DiagnosticCategory.Error,
     code: 90001,
-    source: "clairex",
+    source: "ichika",
   }));
 }

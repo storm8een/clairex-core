@@ -1,14 +1,12 @@
 import type ts from 'typescript/lib/tsserverlibrary';
-import { patchModuleLoader } from './module-loader';
-import { claireDiagnostics } from './diagnostics';
+import { ichikaDiagnostics } from './diagnostics';
+
+const ICHIKA_FILE = /\.(key|validator|middleware)\.ts$/;
 
 function init(modules: { typescript: typeof ts }): ts.server.PluginModule {
     const tsModule = modules.typescript;
 
     function create(info: ts.server.PluginCreateInfo) {
-        // Patch the module loader to resolve .cx imports
-        patchModuleLoader(tsModule, info.languageServiceHost);
-
         // Copy every method of the original language service onto a new object,
         // so we can override just the ones we want to change
         const proxy = Object.create(null) as ts.LanguageService;
@@ -17,13 +15,14 @@ function init(modules: { typescript: typeof ts }): ts.server.PluginModule {
             (proxy as any)[key] = (...args: unknown[]) => (original as any).apply(info.languageService, args);
         }
 
-        // Add ClaireX diagnostics on top of the normal TypeScript ones
+        // Add Ichika diagnostics on top of the normal TypeScript ones
         proxy.getSemanticDiagnostics = (fileName) => {
             const prior = info.languageService.getSemanticDiagnostics(fileName);
-            if (!fileName.endsWith('.cx')) return prior;
+            if (!ICHIKA_FILE.test(fileName)) return prior;
 
-            const sf = info.languageService.getProgram()?.getSourceFile(fileName);
-            return sf ? [...prior, ...cxDiagnostics(tsModule, sf)] : prior;
+            const program = info.languageService.getProgram();
+            const sf = program?.getSourceFile(fileName);
+            return sf ? [...prior, ...ichikaDiagnostics(tsModule, sf)] : prior;
         };
 
         return proxy;
