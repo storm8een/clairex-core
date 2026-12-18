@@ -105,7 +105,7 @@ Ichika has **zero third-party runtime dependencies**.
 | | |
 |---|---|
 | [Bun](https://bun.sh) | runtime: `Bun.serve` and `Bun.plugin` |
-| `@Ichika/rules` | first-party, installed with the framework (the rules enforced on `.cx` files) |
+| `@Ichika/rules` | first-party, installed with the framework |
 | `typescript` | peer dependency, used by the `.cx` loader |
 | `@types/bun` | development only |
 

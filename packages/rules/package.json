@@ -1,7 +1,7 @@
 {
-    "name": "@clairex/rules",
+    "name": "@ichikajs/rules",
     "version": "0.1.0",
-    "description": "Shared ClaireX validation rules, used by the editor plugin and the Bun loader",
+    "description": "Shared Ichika validation rules, used by the editor plugin and the Bun loader",
     "license": "MIT",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
@@ -11,7 +11,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/yusuf-codes10/clairex-core"
+        "url": "https://github.com/storm8een/ichika"
     },
     "scripts": {
         "build": "rm -rf dist && tsc -p tsconfig.json",
