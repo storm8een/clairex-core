@@ -1,12 +1,28 @@
 {
     "name": "@ichikajs/typescript-plugin",
     "version": "0.1.0",
-    "description": "TypeScript Language Service Plugin for .cx file resolution",
+    "description": "Editor diagnostics for Ichika projects",
     "main": "dist/index.js",
+    "files": [
+        "dist"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/storm8een/ichika",
+        "directory": "packages/typescript-plugin"
+    },
     "scripts": {
         "build": "tsc -p ./tsconfig.json"
     },
-    "keywords": ["ichika", "typescript", "plugin", "ichikajs"],
+    "keywords": [
+        "ichika",
+        "typescript",
+        "plugin",
+        "ichikajs"
+    ],
     "license": "MIT",
     "devDependencies": {
         "typescript": "^5.0.0"

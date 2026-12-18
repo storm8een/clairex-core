@@ -1,7 +1,6 @@
 import type ts from 'typescript/lib/tsserverlibrary';
 import { ichikaDiagnostics } from './diagnostics';
-
-const ICHIKA_FILE = /\.(key|validator|middleware)\.ts$/;
+import { isIchikaFile } from '@ichikajs/rules';
 
 function init(modules: { typescript: typeof ts }): ts.server.PluginModule {
     const tsModule = modules.typescript;
@@ -18,7 +17,7 @@ function init(modules: { typescript: typeof ts }): ts.server.PluginModule {
         // Add Ichika diagnostics on top of the normal TypeScript ones
         proxy.getSemanticDiagnostics = (fileName) => {
             const prior = info.languageService.getSemanticDiagnostics(fileName);
-            if (!ICHIKA_FILE.test(fileName)) return prior;
+            if (!isIchikaFile(fileName)) return prior;
 
             const program = info.languageService.getProgram();
             const sf = program?.getSourceFile(fileName);
