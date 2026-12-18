@@ -33,7 +33,7 @@
 
 
 import type * as ts from "typescript/lib/tsserverlibrary";
-import { check } from "@ichika/rules";
+import { check } from "@ichikajs/rules";
 
 export function ichikaDiagnostics(tsModule: typeof ts, sf: ts.SourceFile): ts.Diagnostic[] {
   return check(tsModule, sf).map((v) => ({

@@ -3,7 +3,7 @@ import ts from "typescript";
 import { check, checkText } from "../src";
 import { isIchikaFile } from '../src/helpers';
 
-const run = (code: string) => checkText(ts, "test.cx", code);
+const run = (code: string) => checkText(ts, "test.ts", code);
 const ids = (code: string) => run(code).map((v) => v.rule);
 
 describe("return-type", () => {
@@ -46,7 +46,7 @@ describe("export-class", () => {
 
 const ROUTE = "route-needs-validator";
 const routeViolations = (code: string, options = {}) =>
-  checkText(ts, "keys.cx", code, options).filter((v) => v.rule === ROUTE);
+  checkText(ts, "keys.ts", code, options).filter((v) => v.rule === ROUTE);
 
 /** A key class with one POST route; `rest` is whatever follows the handler in this.routes(...). */
 const keyWith = (
@@ -112,7 +112,7 @@ describe("route-needs-validator (no type checker)", () => {
   test("is skipped for the runtime target, other rules still run", () => {
     expect(routeViolations(keyWith(""), { target: "runtime" })).toEqual([]);
     expect(
-      checkText(ts, "x.cx", `const x = 1;`, { target: "runtime" }).map(
+      checkText(ts, "x.ts", `const x = 1;`, { target: "runtime" }).map(
         (v) => v.rule,
       ),
     ).toEqual(["export-class"]);
@@ -157,14 +157,14 @@ function withProgram(files: Record<string, string>, entry = "/keys.ts") {
   );
 }
 
-const core = `export class ClaireValidator {} export class ClaireJWT {}`;
+const core = `export class IchikaValidator {} export class IchikaJWT {}`;
 const validators = `
-import { ClaireValidator } from "./core";
-export class BaseValidator extends ClaireValidator {}
+import { IchikaValidator } from "./core";
+export class BaseValidator extends IchikaValidator {}
 export class userValidator extends BaseValidator {}`;
 const keys = (middlewares: string, imports = "") => `
 import { userValidator } from "./validators";
-import { ClaireJWT } from "./core";
+import { IchikaJWT } from "./core";
 ${imports}
 export class UserKey {
   register(): void {
@@ -180,17 +180,17 @@ describe("route-needs-validator (with a type checker)", () => {
     "/keys.ts": k,
   });
 
-  test("accepts a class that extends ClaireValidator, even through another class", () => {
+  test("accepts a class that extends IchikaValidator, even through another class", () => {
     expect(withProgram(files(keys("[new userValidator()]")))).toEqual([]);
   });
 
   test("warns when the only middleware is not a validator", () => {
-    expect(withProgram(files(keys("[new ClaireJWT()]")))).toHaveLength(1);
+    expect(withProgram(files(keys("[new IchikaJWT()]")))).toHaveLength(1);
   });
 
   test("accepts a list that has a validator among other middleware", () => {
     expect(
-      withProgram(files(keys("[new ClaireJWT(), new userValidator()]"))),
+      withProgram(files(keys("[new IchikaJWT(), new userValidator()]"))),
     ).toEqual([]);
   });
 

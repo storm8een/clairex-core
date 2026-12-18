@@ -4,26 +4,26 @@ import type { Rule, RuleViolation } from "../types";
 
 const ID = "route-needs-validator";
 
-/** The context methods that read a validated body. Both need a ClaireValidator to have run first. */
+/** The context methods that read a validated body. Both need a IchikaValidator to have run first. */
 const BODY_ACCESSORS = new Set(["valid", "patched"]);
 
 type Handler = TS.MethodDeclaration | TS.ArrowFunction | TS.FunctionExpression;
 
 /**
  * Warns when a route handler reads the validated body (c.valid<T>() / c.patched<T>())
- * but the route registers no ClaireValidator middleware.
+ * but the route registers no IchikaValidator middleware.
  *
  *   this.routes("post", "/", this.createUser);                          // warns
  *   this.routes("post", "/", this.createUser, [new userValidator()]);   // fine
  *
- * Editor-only (runtime: false): ClaireContext already throws a 500 at runtime, and
+ * Editor-only (runtime: false): IchikaContext already throws a 500 at runtime, and
  * the "is it really a validator?" check needs the type checker, which only the
  * editor has. The rule never guesses: when it can't tell, it stays silent.
  */
 export const routeNeedsValidatorRule: Rule = {
     id: ID,
     description:
-        "A route whose handler reads c.valid<T>() or c.patched<T>() must have a ClaireValidator middleware.",
+        "A route whose handler reads c.valid<T>() or c.patched<T>() must have a IchikaValidator middleware.",
     runtime: false,
 
     check(ts, sf, ctx) {
@@ -37,17 +37,17 @@ export const routeNeedsValidatorRule: Rule = {
             node.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
             node.expression.name.text === "routes";
 
-        /** Is this type ClaireValidator, or a class that extends it (directly or further up)? */
+        /** Is this type IchikaValidator, or a class that extends it (directly or further up)? */
         const extendsValidator = (type: TS.Type, seen: Set<TS.Type>): boolean => {
             if (seen.has(type)) return false;
             seen.add(type);
-            if (type.symbol?.name === "ClaireValidator") return true;
+            if (type.symbol?.name === "IchikaValidator") return true;
             // Generic classes are references to their declared type, which holds the base types.
             const declared = (type as TS.TypeReference).target ?? type;
             return (declared.getBaseTypes() ?? []).some((base) => extendsValidator(base, seen));
         };
 
-        /** False only when we are sure this middleware is NOT a ClaireValidator. */
+        /** False only when we are sure this middleware is NOT a IchikaValidator. */
         const mayBeValidator = (element: TS.Expression): boolean => {
             if (!checker || ts.isSpreadElement(element)) return true;
             const type = checker.getTypeAtLocation(element);
@@ -55,7 +55,7 @@ export const routeNeedsValidatorRule: Rule = {
             return extendsValidator(type, new Set());
         };
 
-        /** Could this middleware argument contain a ClaireValidator? */
+        /** Could this middleware argument contain a IchikaValidator? */
         const mayHaveValidator = (arg: TS.Expression | undefined): boolean => {
             if (!arg) return false; // no middleware list at all
             if (!ts.isArrayLiteralExpression(arg)) return true; // a variable or a call: cannot tell
@@ -122,7 +122,7 @@ export const routeNeedsValidatorRule: Rule = {
                     sf,
                     handlerArg,
                     ID,
-                    `This handler calls ${hit.ctxName}.${hit.accessor}<T>() but the route has no ClaireValidator middleware, so it will respond with a 500.`,
+                    `This handler calls ${hit.ctxName}.${hit.accessor}<T>() but the route has no IchikaValidator middleware, so it will respond with a 500.`,
                     "warning",
                 ),
             );
