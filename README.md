@@ -104,9 +104,9 @@ Ichika has **zero third-party runtime dependencies**.
 
 | | |
 |---|---|
-| [Bun](https://bun.sh) | runtime: `Bun.serve` and `Bun.plugin` |
-| `@Ichika/rules` | first-party, installed with the framework (the rules enforced on `.cx` files) |
-| `typescript` | peer dependency, used by the `.cx` loader |
+| [Bun](https://bun.sh) | runtime: `Bun.serve` |
+| `@ichikajs/rules` and `@ichikajs/typescript-plugin` | first-party, optional: editor error highlighting, installed separately as dev dependencies |
+| `typescript` | development only: your project's own copy, which the editor plugin runs on |
 | `@types/bun` | development only |
 
 The documentation site is built with Nuxt, Nuxt Content, Nuxt UI, and Tailwind CSS.

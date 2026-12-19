@@ -31,28 +31,77 @@ export const matchRoute = (
 };
 
 export const IchikaBanner = (port: number): void => {
-  const wine: string = "\x1b[38;2;114;47;55m";
-  const dim: string = "\x1b[2m";
-  const reset: string = "\x1b[0m";
+  const useColor: boolean = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
+  const esc = (code: string): string => (useColor ? `\x1b[${code}m` : "");
 
-  const banner: string = `
-${wine}   ╔═════════════════════════════════════════════════════════════╗
-   ║                                                             ║
-   ║   ██╗ ██████╗██╗  ██╗██╗██╗  ██╗ █████╗                     ║
-   ║   ██║██╔════╝██║  ██║██║██║ ██╔╝██╔══██╗                    ║
-   ║   ██║██║     ███████║██║█████╔╝ ███████║                    ║
-   ║   ██║██║     ██╔══██║██║██╔═██╗ ██╔══██║                    ║
-   ║   ██║╚██████╗██║  ██║██║██║  ██╗██║  ██║                    ║
-   ║   ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝                    ║
-   ║                                                             ║
-   ╚═════════════════════════════════════════════════════════════╝${reset}
+  // Palette sampled from the Ichika logo
+  const bgWine: string = esc("48;2;118;38;50");   // deep burgundy backdrop
+  const edge: string = esc("38;2;234;184;188");   // soft blush sticker edge
+  const shadow: string = esc("38;2;217;104;128"); // sakura/rose extrusion
+  const cream: string = esc("38;2;250;240;228");  // warm cream main fill
+  const kana: string = esc("38;2;247;224;218");   // soft hiragana tint
+  const meta: string = esc("38;2;244;216;214");   // footer text
+  const bold: string = esc("1");
+  const dim: string = esc("2");
+  const reset: string = esc("0");
 
-${dim}   ⚡ Ichika Framework${reset}
-${dim}   ⚡ Running on port ${port}${reset}
-${dim}   ⚡ Class-based • Bun-native • Explicitly typed${reset}
-`;
+  // Terminal columns taken by a string: kana/CJK take two, everything else (blocks, box lines) one
+  const isWide = (cp: number): boolean =>
+    (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0xa4cf) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xff00 && cp <= 0xff60);
+  const cols = (text: string): number =>
+    [...text].reduce((sum, ch) => sum + (isWide(ch.codePointAt(0) ?? 0) ? 2 : 1), 0);
 
-  console.log(banner);
+  // "ICHIKA" in a shadowed block font: █ is the cream fill, box-drawing chars the rose extrusion
+  const art: string[] = [
+    "██╗ ██████╗██╗  ██╗██╗██╗  ██╗ █████╗ ",
+    "██║██╔════╝██║  ██║██║██║ ██╔╝██╔══██╗",
+    "██║██║     ███████║██║█████╔╝ ███████║",
+    "██║██║     ██╔══██║██║██╔═██╗ ██╔══██║",
+    "██║╚██████╗██║  ██║██║██║  ██╗██║  ██║",
+    "╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝╚═╝  ╚═╝",
+  ];
+
+  const paint = (line: string): string =>
+    [...line].map((ch) => (ch === "█" ? `${cream}${ch}` : ch === " " ? ch : `${shadow}${ch}`)).join("");
+
+  const inner: number = Math.max(...art.map((l) => cols(l))) + 8; // 4 spaces of margin each side
+
+  // Centers already-colored content inside the frame, measured from its plain text
+  const row = (colored: string, plain: string): string => {
+    const free = inner - cols(plain);
+    const left = Math.floor(free / 2);
+    return `${bgWine}${edge}│${" ".repeat(left)}${colored}${bgWine}${" ".repeat(free - left)}${edge}│${reset}`;
+  };
+
+  const blank = row("", "");
+  const kanaText = "い  ち  か";
+
+  const lines: string[] = [
+    "",
+    `${bgWine}${edge}╭${"─".repeat(inner)}╮${reset}`,
+    blank,
+    row(`${bold}${kana}${kanaText}`, kanaText),
+    blank,
+    ...art.map((l) => row(paint(l), l)),
+    blank,
+    `${bgWine}${edge}╰${"─".repeat(inner)}╯${reset}`,
+    `${meta} 🌸 Ichika Framework${reset}`,
+    `${meta} 🌸 Running on port ${bold}${port}${reset}`,
+    `${dim}${meta} 🌸 Class-based • Bun-native • Explicitly typed${reset}`,
+    "",
+  ];
+
+  // Terminal too narrow for the frame: print a short plain banner instead
+  if ((process.stdout.columns ?? 80) < inner + 2) {
+    console.log(`\n🌸 Ichika - running on port ${port}\n`);
+    return;
+  }
+
+  console.log(lines.join("\n"));
 };
 
 export const logIchikaException = (
