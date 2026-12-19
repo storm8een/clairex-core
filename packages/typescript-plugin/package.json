@@ -15,7 +15,8 @@
         "directory": "packages/typescript-plugin"
     },
     "scripts": {
-        "build": "tsc -p ./tsconfig.json"
+        "build": "rm -rf dist && tsc -p ./tsconfig.json",
+        "prepublishOnly": "bun run build"
     },
     "keywords": [
         "ichika",
