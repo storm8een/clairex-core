@@ -2,7 +2,9 @@
   "name": "ichika-app",
   "version": "0.1.0",
   "devDependencies": {
-    "@types/bun": "latest"
+    "@ichikajs/typescript-plugin": "^0.1.0",
+    "@types/bun": "latest",
+    "typescript": "^5"
   },
   "peerDependencies": {
     "typescript": "^5"
