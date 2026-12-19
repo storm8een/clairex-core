@@ -13,7 +13,7 @@
         "noUncheckedIndexedAccess": true,
         "noImplicitOverride": true,
         "types": ["bun"],
+        "plugins": [{ "name": "@ichikajs/typescript-plugin" }]
     },
-    "include": ["./**/*"],
-    "plugins": [{ "name": "@ichikajs/typescript-plugin" }]
+    "include": ["./**/*"]
 }
