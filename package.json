@@ -1,7 +1,7 @@
 {
   "name": "ichika",
   "description": "A class-based, explicitly-typed web framework for Bun. OOP-first, built-in validation, zero third-party runtime dependencies",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "type": "module",
   "module": "dist/index.js",

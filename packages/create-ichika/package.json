@@ -1,6 +1,6 @@
 {
     "name": "create-ichika",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Scaffold a new Ichika project — class-based, explicitly-typed web framework for Bun",
     "type": "module",
     "bin": {
