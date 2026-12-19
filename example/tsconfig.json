@@ -14,5 +14,6 @@
         "noImplicitOverride": true,
         "types": ["bun"],
     },
-    "include": ["./**/*"]
+    "include": ["./**/*"],
+    "plugins": [{ "name": "@ichikajs/typescript-plugin" }]
 }

@@ -13,7 +13,7 @@ const puppets: Puppet[] = [
 ];
 
 /**
- * A IchikaKey is one self-contained resource: prefix, routes, handlers,
+ * An IchikaKey is one self-contained resource: prefix, routes, handlers,
  * and scoped middleware. Unlock it on the app to mount every route at once.
  */
 export class puppetKey extends IchikaKey {
@@ -76,3 +76,5 @@ export class puppetKey extends IchikaKey {
     return c.response.json(found);
   }
 }
+
+// TODO: change logger lightnings emojis to flowers

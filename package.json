@@ -43,6 +43,7 @@
     "prepublishOnly": "bun run build"
   },
   "devDependencies": {
+    "@ichikajs/typescript-plugin": "workspace:*",
     "@types/bun": "latest",
     "typescript": "^5"
   },

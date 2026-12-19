@@ -1,0 +1,1 @@
+export const notAClass = 1;
